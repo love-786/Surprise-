@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Eid Wish 💖</title>
+
+<style>
+body{
+margin:0;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:sans-serif;
+}
+
+/* Mobile Box */
+.container{
+width:320px;
+height:550px;
+background:linear-gradient(145deg,#1a1a2e,#16213e);
+border:3px solid #00ffcc;
+border-radius:20px;
+box-shadow:0 0 20px #00ffcc;
+text-align:center;
+padding:20px;
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+/* Text */
+.text{
+font-size:20px;
+line-height:1.6;
+letter-spacing:2px;
+word-spacing:6px;
+margin-top:60px;
+}
+
+/* Buttons */
+button{
+padding:10px 18px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+.yes{background:#00c853;color:white;}
+.no{background:#d50000;color:white;}
+
+/* Popup */
+.popup{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+.popup-box{
+width:260px;
+padding:20px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+border-radius:15px;
+color:white;
+box-shadow:0 0 20px #00ffcc;
+animation:pop 0.4s ease;
+}
+.popup-box button{
+margin-top:10px;
+background:#00c853;
+}
+@keyframes pop{
+from{transform:scale(0.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+/* Moon */
+.moon{
+width:60px;height:60px;
+background:white;
+border-radius:50%;
+position:absolute;
+top:140px;left:50%;
+transform:translateX(-50%) scale(0.2);
+box-shadow:0 0 20px white;
+display:none;
+}
+
+/* Particle */
+.particle{
+position:absolute;
+width:4px;height:4px;
+background:#00ffcc;
+border-radius:50%;
+animation:blast 1.5s linear infinite;
+}
+@keyframes blast{
+0%{transform:translate(0,0);opacity:1;}
+100%{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+/* Heart */
+.heart{
+position:absolute;
+font-size:14px;
+animation:float 3s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-200px);opacity:0;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="text" class="text"></div>
+
+<div id="buttons">
+<button class="yes" onclick="next()">YES 💚</button>
+<button class="no" id="noBtn" onclick="no()">NO 💔</button>
+</div>
+
+<div id="moon" class="moon"></div>
+<div id="finalText" class="text"></div>
+
+</div>
+
+<!-- Popup -->
+<div id="popup" class="popup">
+<div class="popup-box">
+<p id="popupText"></p>
+<button onclick="closePopup()">OK 💖</button>
+</div>
+</div>
+
+<script>
+
+let page=0;
+
+let texts=[
+
+`কিছু কথা ছিল, বলা হয়নি এখনো 🥺  
+হয়তো খুব simple, তবুও important 😌  
+তাই ভাবলাম তোমাকেই বলি 💕  
+একটু সময় দিবে আমার জন্য? 💖`,
+
+`জানো, তুমি একটু অন্যরকম লাগে 🥰  
+কেন লাগে সেটা ঠিক বুঝি না 😅  
+তোমার সাথে কথা বললে এতো ভালো লাগে 😌  
+তুমি কি আমাকে ভালোবাসো? 💖`,
+
+`মাঝে মাঝে তোমার কথা মনে পড়ে 💭  
+কোনো reason ছাড়াই হঠাৎ 😔  
+জানি না এটা normal নাকি একটু বেশি 😅  
+তুমি কি একই ভাবে আমাকে miss করো? 💕`,
+
+`একটা কথা জিজ্ঞেস করলে সত্যি বলবে? 😶  
+সত্যি করে বললে ভালো লাগবে 🥺  
+তুমি কি আমাকে পছন্দ করো? 💞`,
+
+`আমি কথা দিচ্ছি, এটা তোমার ভালো লাগবে 💖  
+এটা একটু special 😌  
+খুলে দেখবে? 🥺  
+তুমি কি সারপ্রাইজ পছন্দ করো? 🎁`
+];
+
+let noTexts=[
+
+`আরে! তোমার মতো এতো ব্যস্ত আর কিউট মানুষ 😜  
+একটুও সময় দেবে না নাকি? 🥺  
+প্লিজ, মাত্র ৫টা মিনিট দাও না 💞`,
+
+`উফ! তোমার চোখ দুটো এতো সুন্দর 😍  
+'না' বললেও ওগুলো বিশ্বাস করবে না 😉  
+আবার ট্রাই করো 👑💞`,
+
+`মিথ্যে বলো না 😏  
+তোমার মতো মায়াবী মানুষ কাউকে miss করবে না 😌  
+সত্যি বলো 💞`,
+
+`না বললে কিন্তু মন খারাপ করবো 🥺  
+একটা মিষ্টি 'হ্যাঁ' বলো না 💕`,
+
+`এইটা miss করা যাবে না 😳  
+special surprise তোমার জন্য 😍  
+চলো, 'হ্যাঁ' চাপো 💞`
+];
+
+/* Typing */
+function typeText(text){
+let i=0;
+document.getElementById("text").innerHTML="";
+
+function t(){
+if(i<text.length){
+if(text[i]=="\n") textDiv.innerHTML+="<br>";
+else document.getElementById("text").innerHTML+=text[i];
+i++;
+setTimeout(t,40);
+}}
+t();
+}
+
+/* Next */
+function next(){
+page++;
+if(page<texts.length){
+typeText(texts[page]);
+}else{
+showFinal();
+}
+}
+
+/* NO */
+function no(){
+showPopup(noTexts[page]);
+}
+
+/* Popup */
+function showPopup(msg){
+document.getElementById("popup").style.display="flex";
+document.getElementById("popupText").innerText=msg;
+}
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+/* Moving NO */
+document.getElementById("noBtn").onmouseover=function(){
+this.style.position="absolute";
+this.style.top=Math.random()*400+"px";
+this.style.left=Math.random()*200+"px";
+};
+
+/* Final Page */
+function showFinal(){
+document.getElementById("text").style.display="none";
+document.getElementById("buttons").style.display="none";
+
+let moon=document.getElementById("moon");
+moon.style.display="block";
+moon.style.animation="grow 3s forwards";
+
+/* particles */
+for(let i=0;i<25;i++){
+let p=document.createElement("div");
+p.className="particle";
+p.style.setProperty('--x',(Math.random()*200-100)+"px");
+p.style.setProperty('--y',(Math.random()*200-100)+"px");
+p.style.top="50%";
+p.style.left="50%";
+document.querySelector(".container").appendChild(p);
+}
+
+/* hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*300+"px";
+h.style.bottom="0px";
+document.querySelector(".container").appendChild(h);
+setTimeout(()=>h.remove(),3000);
+},500);
+
+/* final text */
+setTimeout(()=>{
+document.getElementById("finalText").innerHTML=
+`🌙 Advance Eid Mubarak 💖 <br><br>
+সবার আগে আমার কলিজার "pakhi" কে জানাই 💕 <br><br>
+তুমি থাকলে সবকিছুই একটু বেশি সুন্দর লাগে 🥰 <br><br>
+এভাবেই পাশে থেকো সবসময় 💞`;
+},3000);
+}
+
+/* moon animation */
+let style=document.createElement('style');
+style.innerHTML=`@keyframes grow{
+0%{transform:translateX(-50%) scale(0.3);}
+100%{transform:translateX(-50%) scale(2);}
+}`;
+document.head.appendChild(style);
+
+/* Start */
+typeText(texts[0]);
+
+</script>
+
+</body>
+</html>
